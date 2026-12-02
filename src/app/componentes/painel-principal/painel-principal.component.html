@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Lista de Produtos</h2>
+    <a class="btn btn-success" routerLink="/cadastro-produto">+ Novo produto</a>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="erro">{{ erro }}</div>
+  <div class="text-muted" *ngIf="carregando">Carregando produtos...</div>
+
+  <div class="table-responsive" *ngIf="!carregando && !erro">
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Imagem</th>
+          <th>Produto</th>
+          <th>Descrição</th>
+          <th>Preço</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let produto of produtos">
+          <td>{{ produto.id }}</td>
+          <td>
+            <img [src]="'assets/img/' + produto.foto" [alt]="produto.produto" width="60" height="60">
+          </td>
+          <td>{{ produto.produto }}</td>
+          <td>{{ produto.descricao }}</td>
+          <td>{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-1" (click)="editarProduto(produto.id)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="excluirProduto(produto.id)">Excluir</button>
+          </td>
+        </tr>
+        <tr *ngIf="produtos.length === 0">
+          <td colspan="6" class="text-center text-muted">Nenhum produto cadastrado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+/* O rodapé fica no fim da página (layout flex no app.component),
+   sem sobrepor o conteúdo como ocorre com position: fixed. */
+footer { width: 100%; }

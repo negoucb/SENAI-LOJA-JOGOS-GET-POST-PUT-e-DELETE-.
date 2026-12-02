@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h2>{{ produto.id ? 'Editar Produto' : 'Cadastrar Produto' }}</h2>
+
+  <form #formProduto="ngForm" (ngSubmit)="salvarProduto()">
+    <div class="mb-3">
+      <label class="form-label" for="produto">Nome do Produto</label>
+      <input type="text" id="produto" class="form-control" [(ngModel)]="produto.produto" name="produto" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea id="descricao" class="form-control" [(ngModel)]="produto.descricao" name="descricao" required></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="foto">Foto (Nome do Arquivo)</label>
+      <input type="text" id="foto" class="form-control" [(ngModel)]="produto.foto" name="foto"
+             placeholder="ex.: jogo1.PNG" list="fotos-disponiveis" required>
+      <datalist id="fotos-disponiveis">
+        <option value="jogo1.PNG"></option>
+        <option value="jogo2.PNG"></option>
+        <option value="jogo3.PNG"></option>
+      </datalist>
+      <div class="mt-2" *ngIf="produto.foto">
+        <img [src]="'assets/img/' + produto.foto" [alt]="'Imagem de ' + produto.produto"
+             class="preview" (error)="imagemValida = false" (load)="imagemValida = true"
+             [hidden]="!imagemValida">
+        <small class="text-danger" *ngIf="!imagemValida">Imagem não encontrada em assets/img/.</small>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="preco">Preço</label>
+      <input type="number" id="preco" class="form-control" [(ngModel)]="produto.preco" name="preco"
+             min="0" step="0.01" required>
+    </div>
+
+    <button type="submit" class="btn btn-success me-2" [disabled]="formProduto.invalid">
+      {{ produto.id ? 'Atualizar' : 'Cadastrar' }}
+    </button>
+    <a routerLink="/painel-principal" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
